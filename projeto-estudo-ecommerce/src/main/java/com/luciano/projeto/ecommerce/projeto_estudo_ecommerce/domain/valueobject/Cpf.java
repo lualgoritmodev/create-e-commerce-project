@@ -15,6 +15,8 @@ public record Cpf(String value) {
         validateFormat(trimmedValue);
 
         value = normalize(trimmedValue);
+        validateNotAllDigitsEqual(value);
+        validateCheckDigits(value);
     }
 
     private static void validateRequired(String value) {
@@ -44,7 +46,37 @@ public record Cpf(String value) {
             int weight = initialWeight + index;
             sum += digit * weight;
         }
+
         int remainder = sum % 11;
         return remainder == 10 ? 0 : remainder;
     }
+
+    private static void validateNotAllDigitsEqual(String digits) {
+        char first = digits.charAt(0);
+
+        for (int index = 1; index < digits.length(); index++) {
+            if (digits.charAt(index) != first) {
+                return;
+            }
+        }
+
+        throw new InvalidCpfException();
+    }
+
+    private static void validateCheckDigits(String digits) {
+        int expectedFirst = calculateCheckDigit(digits, 9, 1);
+        int informedFirst = Character.digit(digits.charAt(9), 10);
+
+        if (expectedFirst != informedFirst) {
+            throw new InvalidCpfException();
+        }
+
+        int expectedSecond = calculateCheckDigit(digits, 10, 0);
+        int informedSecond = Character.digit(digits.charAt(10), 10);
+
+        if (expectedSecond != informedSecond) {
+            throw new InvalidCpfException();
+        }
+    }
+
 }

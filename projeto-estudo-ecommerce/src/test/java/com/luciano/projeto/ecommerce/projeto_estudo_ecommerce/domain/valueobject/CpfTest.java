@@ -56,11 +56,12 @@ public class CpfTest {
         assertEquals("12345678909", cpf.value());
     }
 
-//    @Test
-//    void shouldThrowExceptionWhenCpfHasWrongSecondCheckDigit() {
-//        assertThrows(
-//                InvalidCpfException.class,
-//                ()-> new Cpf("123.456.789-08")
-//        );
-//    }
+    @Test
+    void shouldThrowExceptionWhenCpfHasWrongSecondCheckDigit() {
+        assertThrows(
+                InvalidCpfException.class,
+                () -> new Cpf("123.456.789-08")
+        );
+    }
+
 }
