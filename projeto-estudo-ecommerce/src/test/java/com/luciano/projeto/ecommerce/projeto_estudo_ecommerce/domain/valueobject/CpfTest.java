@@ -2,7 +2,6 @@ package com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.valueobjec
 
 import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.exception.InvalidCpfException;
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -62,6 +61,21 @@ public class CpfTest {
                 InvalidCpfException.class,
                 () -> new Cpf("123.456.789-08")
         );
+    }
+
+    @Test
+    void shouldThrowExceptionWhenCpfIsEmpty() {
+        assertThrows(InvalidCpfException.class, () -> new Cpf(""));
+    }
+
+    @Test
+    void shouldRejectCpfWithWrongFirstCheckDigit() {
+        assertThrows(InvalidCpfException.class, () -> new Cpf("123.456.789-17"));
+    }
+
+    @Test
+    void shouldRejectCpfWithAllDigitsEqual() {
+        assertThrows(InvalidCpfException.class, () -> new Cpf("000.000.000-00"));
     }
 
 }
