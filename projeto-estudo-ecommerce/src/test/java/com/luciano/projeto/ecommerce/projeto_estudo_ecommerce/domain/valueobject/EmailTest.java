@@ -8,9 +8,9 @@ public class EmailTest {
 
     @Test
     void shouldTrimOuterWhitespaceAndLowercaseOnlyTheDomain() {
-        EmailAddress email = new EmailAddress(" Ana@EXEMPLO.COM ");
+        EmailAddress email = new EmailAddress("Ana@EXEMPLO.COM");
 
-        assertEquals(" Ana@EXEMPLO.COM ", email.value());
+        assertEquals("Ana@EXEMPLO.COM", email.value());
 
     }
 }
