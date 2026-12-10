@@ -26,7 +26,11 @@ O projeto está na etapa de modelagem. As classes de domínio ainda não represe
 - Jakarta Validation.
 - Lombok.
 
-## Arquitetura atual
+## Arquitetura por branch
+
+A branch [`feature/webflux-r2dbc`](https://github.com/lualgoritmodev/create-e-commerce-project/tree/feature/webflux-r2dbc) contém a implementação em andamento da arquitetura hexagonal, com value objects no domínio, portas de entrada e saída, adaptadores HTTP com WebFlux e persistência no PostgreSQL com R2DBC. Veja os detalhes no [README da branch reativa](https://github.com/lualgoritmodev/create-e-commerce-project/blob/feature/webflux-r2dbc/README.md).
+
+### Estrutura da branch principal
 
 O projeto está na etapa de modelagem. Hoje ele tem um único módulo Maven e uma única aplicação Spring Boot. O desenho atual é monolítico e não distribuído. Os modelos fazem parte da mesma aplicação, sem serviços separados para clientes, catálogo, pedidos ou pagamentos.
 
@@ -38,7 +42,7 @@ O projeto está na etapa de modelagem. Hoje ele tem um único módulo Maven e um
 | Persistência | Há anotações de Jakarta Persistence nos modelos. O starter Spring Data JPA está comentado no `pom.xml` e ainda não há repositórios de persistência. |
 | API e testes | O projeto tem a dependência Spring MVC e um teste de carregamento do contexto. Os controladores e endpoints de negócio ainda não foram implementados. |
 
-Ainda não há arquitetura hexagonal implementada. O código atual não define portas, adaptadores ou uma camada de casos de uso. Também não há microsserviços nem comunicação entre aplicações.
+A branch principal registra a primeira etapa de modelagem. A separação entre domínio, casos de uso e infraestrutura está na branch reativa.
 
 ## Onde está o código
 
