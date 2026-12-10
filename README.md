@@ -26,6 +26,20 @@ O projeto está na etapa de modelagem. As classes de domínio ainda não represe
 - Jakarta Validation.
 - Lombok.
 
+## Arquitetura atual
+
+O projeto está na etapa de modelagem. Hoje ele tem um único módulo Maven e uma única aplicação Spring Boot. O desenho atual é monolítico e não distribuído. Os modelos fazem parte da mesma aplicação, sem serviços separados para clientes, catálogo, pedidos ou pagamentos.
+
+| Parte | O que existe no código |
+| --- | --- |
+| Inicialização | A classe `ProjetoEstudoEcommerceApplication` inicia a aplicação Spring Boot. |
+| Modelo de negócio | O pacote `model` reúne clientes, endereços, produtos, categorias, pedidos, itens e pagamentos. |
+| Estados e tipos | O pacote `model.utilenum` reúne valores como status de pedido e pagamento e formas de pagamento. |
+| Persistência | Há anotações de Jakarta Persistence nos modelos. O starter Spring Data JPA está comentado no `pom.xml` e ainda não há repositórios de persistência. |
+| API e testes | O projeto tem a dependência Spring MVC e um teste de carregamento do contexto. Os controladores e endpoints de negócio ainda não foram implementados. |
+
+Ainda não há arquitetura hexagonal implementada. O código atual não define portas, adaptadores ou uma camada de casos de uso. Também não há microsserviços nem comunicação entre aplicações.
+
 ## Onde está o código
 
 O projeto Maven fica na pasta [projeto-estudo-ecommerce](./projeto-estudo-ecommerce). Nela estão o arquivo `pom.xml`, o Maven Wrapper e as pastas `src/main` e `src/test`.
