@@ -1,6 +1,14 @@
 # E-commerce reativo em Java
 
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Em desenvolvimento](https://img.shields.io/badge/Status-Em_desenvolvimento-2563EB?style=flat-square)
+
 Estou desenvolvendo um e-commerce em Java com Spring Boot. Nesta branch, apliquei arquitetura hexagonal aos fluxos de catálogo e separei as regras do domínio da API HTTP e da persistência.
+
+Este é um projeto de estudo que estou construindo para praticar desenvolvimento backend com Java e Spring Boot.
+
+Comecei pela modelagem de um e-commerce: clientes, endereços, produtos, categorias, pedidos, itens de pedido e pagamentos.
 
 ## Arquitetura hexagonal
 
@@ -19,15 +27,10 @@ No fluxo de categorias, a requisição passa pelo `CategoryController`, chega ao
 O código roda como uma aplicação Spring Boot, com PostgreSQL como dependência externa. O desenho é de uma aplicação única, sem divisão em microsserviços. WebFlux e R2DBC fornecem o fluxo reativo de HTTP e persistência, respectivamente. O catálogo já tem controladores e adaptadores de persistência. O e-commerce como um todo segue em desenvolvimento.
 
 O módulo Maven fica em [`projeto-estudo-ecommerce/`](./projeto-estudo-ecommerce), que também contém o arquivo `compose.yml` do ambiente local.
-# E-commerce em Java
 
-![Java 17](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Em desenvolvimento](https://img.shields.io/badge/Status-Em_desenvolvimento-2563EB?style=flat-square)
+## Histórico da modelagem e da branch principal
 
-Este é um projeto de estudo que estou construindo para praticar desenvolvimento backend com Java e Spring Boot.
-
-Comecei pela modelagem de um e-commerce: clientes, endereços, produtos, categorias, pedidos, itens de pedido e pagamentos.
+### E-commerce em Java
 
 ## O que já está no repositório
 
