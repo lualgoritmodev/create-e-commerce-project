@@ -41,6 +41,28 @@ O [módulo da aplicação](./projeto-estudo-ecommerce) contém o `pom.xml`, o Ma
 3. Suba o PostgreSQL com `docker compose up -d`.
 4. Inicie a aplicação com `sh mvnw spring-boot:run` no Linux/macOS ou `.\mvnw.cmd spring-boot:run` no PowerShell.
 
+## Exemplo de uso do catálogo
+
+Com a aplicação e o PostgreSQL rodando localmente, envie uma requisição para cadastrar uma categoria:
+
+```bash
+curl -i http://localhost:8080/v1/categories \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Eletrônicos"}'
+```
+
+Em caso de sucesso, a API retorna `201 Created`. O cabeçalho `Location` aponta para a categoria criada. O corpo esperado tem este formato, com um UUID gerado a cada cadastro:
+
+```json
+{
+  "id": "c4b3855b-57b4-48b6-a066-77c1cadf8619",
+  "name": "Eletrônicos",
+  "isEnabled": true
+}
+```
+
+Para consultar a categoria, faça um `GET` na URL retornada em `Location`. Para listar as categorias ativas, use `GET /v1/categories/enabled`. O exemplo foi conferido pelo controlador e pelos DTOs da branch reativa.
+
 ## Autor
 
 [Luciano Nascimento](https://github.com/lualgoritmodev) — desenvolvedor backend, com foco em Java e Kotlin.
