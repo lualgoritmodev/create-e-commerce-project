@@ -10,7 +10,7 @@ public class EmailTest {
 
     @Test
     void shouldspaceAndLowercaseOnlyTheDomain() {
-        EmailAddress email = new EmailAddress(" anaSilva@EXEMPLO.COM");
+        EmailAddress email = new EmailAddress("anaSilva@EXEMPLO.COM");
 
         assertEquals("anaSilva@exemplo.com", email.value());
 
@@ -20,7 +20,7 @@ public class EmailTest {
     void shouldRejectEmailWithInternalWhitespace() {
         assertThrows(
                 InvalidEmailAddressException.class,
-                () -> new EmailAddress("ana silva@exemplo.com")
+                () -> new EmailAddress("anasilva@exemplo.com   ")
         );
     }
 
@@ -37,6 +37,20 @@ public class EmailTest {
 
         assertThrows(InvalidEmailAddressException.class,
                 () -> new EmailAddress("anaSilva @exemplo.com"));
+    }
+
+    @Test
+    void shouldRejectEmailWithMultipleAtSigns() {
+        assertThrows(InvalidEmailAddressException.class,
+                () -> new EmailAddress("ana@@exemplo.com"));
+    }
+
+    @Test
+    void shouldRejectEmailWithoutLocalPart() {
+        assertThrows(
+                InvalidEmailAddressException.class,
+                () -> new EmailAddress("@exemplo.com")
+        );
     }
 
 }

@@ -1,7 +1,5 @@
 package com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.infra.adapter.in.dto.request;
 
-import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.valueobject.Money;
-import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.valueobject.ProductName;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
