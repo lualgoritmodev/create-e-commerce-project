@@ -21,21 +21,24 @@ public record CustomerName(String value) {
 
         String[] parts = value.strip().split("\\p{javaWhitespace}+");
 
-        for(int index = 0; index < parts.length; index++) {
+        for (int index = 0; index < parts.length; index++) {
             String part = parts[index];
 
             boolean isIntermediate = index > 0 && index < parts.length - 1;
 
-            if(isIntermediate && part.equals("do")) {
+            if (part.equalsIgnoreCase("do")) {
+                if(!isIntermediate || !part.equals("do")) {
+                    throw new InvalidNameOfCustomer();
+                }
                 continue;
             }
 
-            if(!Character.isUpperCase(part.codePointAt(0))) {
+            if (!Character.isUpperCase(part.codePointAt(0))) {
                 throw new InvalidNameOfCustomer();
             }
+
 
         }
 
     }
-
 }
