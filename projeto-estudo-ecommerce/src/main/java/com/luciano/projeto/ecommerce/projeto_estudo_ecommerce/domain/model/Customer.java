@@ -1,11 +1,15 @@
 package com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.model;
 
+import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.exception.InvalidAgeToCadastre;
+import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.exception.InvalidStatusException;
 import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.model.utilenum.CustomerStatus;
 import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.valueobject.BirthDate;
 import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.valueobject.Cpf;
 import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.valueobject.CustomerName;
 import com.luciano.projeto.ecommerce.projeto_estudo_ecommerce.domain.valueobject.EmailAddress;
 
+import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Customer {
@@ -13,7 +17,7 @@ public class Customer {
     private UUID id;
     private CustomerName name;
     private Cpf cpf;
-    private EmailAddress email;
+    private EmailAddress emailAddress;
     private BirthDate birthDate;
     private CustomerStatus status;
 
@@ -22,6 +26,52 @@ public class Customer {
 
     public CustomerStatus getStatus() {
         return status;
+    }
+
+    public static Customer create(
+            CustomerName customerName,
+            Cpf cpf,
+            EmailAddress emailAddress,
+            BirthDate birthDate,
+            LocalDate registrationDate
+    ) {
+        Objects.requireNonNull(customerName, "Customer is required");
+        Objects.requireNonNull(cpf, "CPF is required");
+        Objects.requireNonNull(emailAddress, "E-mail is required");
+        Objects.requireNonNull(birthDate, "BirthDate is required");
+        Objects.requireNonNull(registrationDate, "RegistrationDate is required");
+
+        int ageInYears = birthDate.ageOn(registrationDate).getYears();
+
+        if(ageInYears < 18){
+            throw new InvalidAgeToCadastre();
+        }
+
+        Customer customer = new Customer();
+
+        customer.id = UUID.randomUUID();
+        customer.name = customerName;
+        customer.cpf = cpf;
+        customer.emailAddress = emailAddress;
+        customer.birthDate = birthDate;
+        customer.status = CustomerStatus.PENDING_VERIFICATION;
+
+        return customer;
+
+    }
+
+    public void confirmVerification() {
+        requireStatus(CustomerStatus.PENDING_VERIFICATION, "confirm verification");
+        this.status = CustomerStatus.ACTIVE;
+    }
+
+    private void requireStatus(CustomerStatus expectedStatus, String action) {
+        if(this.status != expectedStatus) {
+            throw new InvalidStatusException(
+                    "Cannot"+ action + " while customer status is " + this.status
+            );
+        }
+
     }
 
 }
